@@ -1,6 +1,10 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref } from 'vue'
-import cvUrl from './public/soufiane-abakkiou-cv.pdf'
+import resumeUrl from './public/soufiane-abakkiou-resume.pdf'
+import claudeBadge from './public/certificates/claude-101.png'
+import claudeCodeBadge from './public/certificates/claude-code-101.png'
+import rabbitmqCertificate from './public/certificates/rabbitmq.png'
+import pythonCertificate from './public/certificates/python-essentials-1.png'
 
 const pointer = ref({ x: 50, y: 35 })
 const activeProcess = ref(0)
@@ -9,21 +13,58 @@ const visibleSections = ref(new Set())
 const projects = [
   {
     number: '01',
-    title: 'Marketio',
+    title: 'BarberLoyalty',
     category: 'Web application',
     status: 'Built project',
-    description: 'An online e-commerce platform built independently from front end to back end.',
-    link: 'https://github.com/SoufianeAbk/Marketio',
+    description: 'A digital loyalty card for barbershops: customers scan a QR code instead of carrying a paper card. Built with ASP.NET Core.',
+    link: 'https://github.com/SoufianeAbk/BarberLoyalty',
     accent: 'lime'
   },
   {
     number: '02',
-    title: 'Boekenwinkel',
-    category: 'Web application',
-    status: 'Built project',
-    description: 'A bookstore where customers can discover, order and review books.',
-    link: 'https://github.com/SoufianeAbk/boekenwinkel',
+    title: 'StudyPlanner',
+    category: 'Automation workflow',
+    status: 'Course project',
+    description: 'An n8n workflow that turns Canvas deadlines into Google Calendar work blocks and sends a daily Telegram summary.',
+    link: 'https://github.com/SoufianeAbk/StudyPlanner',
     accent: 'blue'
+  }
+]
+
+const certificates = [
+  {
+    title: 'Claude 101',
+    issuer: 'Claude Academy',
+    type: 'Course completion badge',
+    date: '2026-12-29',
+    dateLabel: 'December 29, 2026',
+    image: claudeBadge,
+    link: 'https://academy.claude.com/verify/e8952e3a359241f981f024eeaeea0f74'
+  },
+  {
+    title: 'Claude Code 101',
+    issuer: 'Claude Academy',
+    type: 'Course completion badge',
+    date: '2026-12-30',
+    dateLabel: 'December 30, 2026',
+    image: claudeCodeBadge,
+    link: 'https://academy.claude.com/verify/3096bc4dd69bcee51ce60f5e9c70d9f5'
+  },
+  {
+    title: 'RabbitMQ',
+    issuer: 'CloudAMQP',
+    type: 'Training course certificate',
+    date: '2026-01-06',
+    dateLabel: 'January 6, 2026',
+    image: rabbitmqCertificate
+  },
+  {
+    title: 'Python Essentials 1',
+    issuer: 'Cisco Networking Academy',
+    type: 'Course completion certificate',
+    date: '2025-04-12',
+    dateLabel: 'April 12, 2025',
+    image: pythonCertificate
   }
 ]
 
@@ -86,7 +127,8 @@ onUnmounted(() => {
         <a href="#about">About</a>
         <a href="#process">Process</a>
         <a href="#projects">Projects</a>
-        <a href="#skills">Toolkit</a>
+        <a href="#skills">Soft Skills</a>
+        <a href="#certificates">Certificates</a>
         <a href="#contact">Contact</a>
       </nav>
       <a class="header-link" href="https://www.linkedin.com/in/soufiane-abakkiou-b2b9772a3" target="_blank" rel="noreferrer">
@@ -104,14 +146,14 @@ onUnmounted(() => {
           <p class="hero-intro">I’m Abakkiou Soufiane, a junior IT professional focused on turning challenges into practical digital solutions.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#projects">Explore my work <span>↓</span></a>
-            <a class="button button-primary" :href="cvUrl" target="_blank" rel="noreferrer">Download CV</a>
+            <a class="button button-primary" :href="resumeUrl" target="_blank" rel="noreferrer">Download Resume</a>
             <a class="text-link" href="#process">How I work <span>↘</span></a>
           </div>
         </div>
         <div class="hero-orbit orbit-one" aria-hidden="true"><span></span></div>
         <div class="hero-orbit orbit-two" aria-hidden="true"><span></span></div>
         <div class="hero-meta">
-          <span>01 — 04</span>
+          <span>01 — 05</span>
           <span>Scroll to explore <strong>↓</strong></span>
         </div>
       </section>
@@ -168,13 +210,32 @@ onUnmounted(() => {
       </section>
 
       <section class="skills-section section-pad" data-reveal :class="{ 'is-visible': visibleSections.has('skills') }" id="skills">
-        <div class="section-label"><span>04</span><span>Toolkit</span></div>
+        <div class="section-label"><span>04</span><span>Soft Skills</span></div>
         <div class="skills-content">
           <h2>Always learning.<br /><span>Always moving.</span></h2>
           <div class="skill-groups">
-            <div><span class="skill-label">Technical</span><p>Python <b>·</b> .NET <b>·</b> Java</p></div>
-            <div><span class="skill-label">Human</span><p>Teamwork <b>·</b> Communication <b>·</b> Problem-solving</p></div>
+            <div><span class="skill-label">Technical</span><p>Python&nbsp;<b>·</b> .NET&nbsp;<b>·</b> Java&nbsp;<b>·</b> C#&nbsp;<b>·</b> n8n&nbsp;<b>·</b> PostgreSQL</p></div>
+            <div><span class="skill-label">Group</span><p>Teamwork&nbsp;<b>·</b> Communication&nbsp;<b>·</b> <span class="nowrap">Problem-solving</span>&nbsp;<b>·</b> Automation</p></div>
           </div>
+        </div>
+      </section>
+
+      <section id="certificates" class="certificates-section section-pad" data-reveal :class="{ 'is-visible': visibleSections.has('certificates') }">
+        <div class="section-label"><span>05</span><span>Certificates</span></div>
+        <div class="projects-heading">
+          <h2>Courses,<br /><span>completed.</span></h2>
+          <p>Courses I have completed. The Claude Academy badges link to their official verification page.</p>
+        </div>
+        <div class="certificate-grid">
+          <article v-for="certificate in certificates" :key="certificate.title" class="certificate-card">
+            <img class="certificate-image" :src="certificate.image" :alt="`${certificate.title} ${certificate.type.toLowerCase()} presented to Soufiane Abakkiou`" width="1200" height="817" loading="lazy" decoding="async" />
+            <div class="certificate-info">
+              <div class="certificate-topline"><span>{{ certificate.issuer }}</span><time :datetime="certificate.date">{{ certificate.dateLabel }}</time></div>
+              <h3>{{ certificate.title }}</h3>
+              <p>{{ certificate.type }}</p>
+              <a v-if="certificate.link" class="project-link certificate-link" :href="certificate.link" target="_blank" rel="noreferrer" :aria-label="`Verify badge for ${certificate.title} (opens in a new tab)`">Verify badge <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
         </div>
       </section>
 
