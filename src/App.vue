@@ -3,6 +3,7 @@ import { computed, onMounted, onUnmounted, ref } from 'vue'
 import resumeUrl from './public/soufiane-abakkiou-resume.pdf'
 import claudeBadge from './public/certificates/claude-101.png'
 import claudeCodeBadge from './public/certificates/claude-code-101.png'
+import claudeCoworkBadge from './public/certificates/claude-cowork.png'
 import rabbitmqCertificate from './public/certificates/rabbitmq.png'
 import pythonCertificate from './public/certificates/python-essentials-1.png'
 
@@ -49,6 +50,15 @@ const certificates = [
     dateLabel: 'December 30, 2026',
     image: claudeCodeBadge,
     link: 'https://academy.claude.com/verify/3096bc4dd69bcee51ce60f5e9c70d9f5'
+  },
+  {
+    title: 'Introduction to Claude Cowork',
+    issuer: 'Claude Academy',
+    type: 'Course completion badge',
+    date: '2026-12-30',
+    dateLabel: 'December 30, 2026',
+    image: claudeCoworkBadge,
+    link: 'https://academy.claude.com/verify/1d2f35fc92397388b19207eeb33872b9'
   },
   {
     title: 'RabbitMQ',

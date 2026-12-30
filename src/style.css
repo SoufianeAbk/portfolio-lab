@@ -96,7 +96,7 @@ h2 { font-size: clamp(2.6rem, 5.3vw, 5.4rem); letter-spacing: -.075em; line-heig
 .skill-groups p { font-size: 15px; margin: 0; }
 .skill-groups b { color: #6f8b70; font-weight: 400; margin: 0 8px; }
 .nowrap { white-space: nowrap; }
-.certificate-grid { display: grid; gap: 20px; grid-template-columns: repeat(4, 1fr); }
+.certificate-grid { display: grid; gap: 20px; grid-template-columns: repeat(3, 1fr); }
 .certificate-card { background: #fff; border: 1px solid var(--line); display: flex; flex-direction: column; padding: 10px; position: relative; transition: transform .3s ease, box-shadow .3s ease; }
 .certificate-card:has(a):hover, .certificate-card:has(a:focus-visible) { box-shadow: 0 24px 48px rgba(16,19,18,.12); transform: translateY(-6px); }
 .certificate-card:has(a:focus-visible) { outline: 2px solid var(--ink); outline-offset: 4px; }
@@ -118,10 +118,10 @@ footer a { color: var(--lime); }
 @media (min-width: 701px) and (max-width: 1200px) {
   .skills-content { display: block; }
   .skill-groups { margin-top: 45px; }
-  .certificate-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (min-width: 701px) and (max-width: 960px) {
   .main-nav { gap: 14px; margin-left: 0; }
+  .certificate-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 700px) {
   .site-header { align-items: flex-start; flex-wrap: wrap; height: auto; padding: 20px 6vw; row-gap: 18px; }
